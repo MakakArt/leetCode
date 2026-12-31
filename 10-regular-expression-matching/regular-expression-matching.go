@@ -22,7 +22,7 @@ func isMatch(s string, p string) bool {
             case 1:
                 return true, true
             case 2:
-                return true, false
+                return false, true
             default:
                 return false, false
         }
@@ -32,15 +32,14 @@ func isMatch(s string, p string) bool {
         if j >= len(p) {
             return i >= len(s)
         }
-        if f, r := check(i,j); f {
+        if r, ok := check(i,j); ok {
             return r
         }
         if i < len(s) && (s[i] == p[j] || p[j] == '.') {
             if isStarred(j) {
                 return memoize(i, j, topDownRec(i+1, j) || topDownRec(i, j+2))
-            } else {
-                return memoize(i, j, topDownRec(i+1, j+1))
             }
+            return memoize(i, j, topDownRec(i+1, j+1))
         }
         return isStarred(j) && memoize(i, j, topDownRec(i, j+2))
     }
