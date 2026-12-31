@@ -5,20 +5,19 @@ func isMatch(s string, p string) bool {
         }
         return false
     }
-    var topDownRec func(path string, i, j int) bool
-    topDownRec = func(path string, i, j int) bool {
-        // fmt.Println(path, i, j)
+    var topDownRec func(i, j int) bool
+    topDownRec = func(i, j int) bool {
         if j >= len(p) {
             return i >= len(s)
         }
         if i < len(s) && (s[i] == p[j] || p[j] == '.') {
             if isStarred(j) {
-                return topDownRec("left", i+1, j) || topDownRec("right", i, j+2)
+                return topDownRec(i+1, j) || topDownRec(i, j+2)
             } else {
-                return topDownRec("mid", i+1, j+1)
+                return topDownRec(i+1, j+1)
             }
         }
-        return isStarred(j) && topDownRec("skip", i, j+2)
+        return isStarred(j) && topDownRec(i, j+2)
     }
-    return topDownRec("", 0, 0)
+    return topDownRec(0, 0)
 }
