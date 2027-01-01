@@ -11,20 +11,20 @@ func mergeKLists(lists []*ListNode) *ListNode {
     }
     result := &ListNode{}
     head := result
-    var done bool
-    for !done {
-        done = true
-        m := -1
+    m := -1
+    for {
+        m = -1
         for i := 0; i < len(lists); i++ {
             if lists[i] == nil {
                 continue
             }
-            done = false
             if m < 0 || lists[i].Val < lists[m].Val {
                 m = i
             }
         }
-        if !done {
+        if m == -1 {
+            break
+        } else {
             head.Next = lists[m]
             lists[m] = lists[m].Next
             head = head.Next
