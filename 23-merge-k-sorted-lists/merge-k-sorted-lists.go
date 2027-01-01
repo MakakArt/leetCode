@@ -16,6 +16,7 @@ func mergeKLists(lists []*ListNode) *ListNode {
         m = -1
         for i := 0; i < len(lists); i++ {
             if lists[i] == nil {
+                lists = append(lists[:i], lists[i:]...)
                 continue
             }
             if m < 0 || lists[i].Val < lists[m].Val {
